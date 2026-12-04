@@ -1,6 +1,7 @@
 name: Publish
 
 # Publikacja z tagu: `npm version <patch|minor|major> && git push --follow-tags`.
+# CI tylko stage-uje wersję; zatwierdź ją na npmjs.com (zakładka Staged Packages, 2FA).
 on:
   push:
     tags: ["v*"]
@@ -19,8 +20,8 @@ jobs:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
-      - run: npm install -g npm@latest # trusted publishing (OIDC) wymaga npm >= 11.5.1
+      - run: npm install -g npm@latest # npm stage publish wymaga npm >= 11.15.0
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - run: npm publish
+      - run: npm stage publish
