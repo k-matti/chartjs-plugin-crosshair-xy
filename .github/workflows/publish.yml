@@ -3,7 +3,7 @@ name: Publish
 # Publikacja z tagu: `npm version <patch|minor|major> && git push --follow-tags`.
 on:
   push:
-    tags: ['v*']
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -19,9 +19,8 @@ jobs:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest # trusted publishing (OIDC) wymaga npm >= 11.5.1
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
